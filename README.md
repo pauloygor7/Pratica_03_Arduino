@@ -24,22 +24,7 @@ O circuito utiliza um **resistor em conjunto com o LDR** para formar um **diviso
 ## Código
 O código do Arduino lê continuamente o sensor LDR e controla os LEDs de acordo com a luminosidade:
 
-```cpp
-int leds[] = {13, 12, 11, 10, 9, 8, 7, 6};
-int Ldr = A0;
+### Observações
 
-void setup() {
-  for (int i = 0; i < 8; i++) pinMode(leds[i], OUTPUT);
-  pinMode(Ldr, INPUT);
-  Serial.begin(9600);
-}
-
-void loop() {
-  int valorLido = analogRead(Ldr);
-  Serial.println(valorLido);
-
-  for (int i = 0; i < 8; i++)
-    digitalWrite(leds[i], valorLido < 100 ? HIGH : LOW);
-
-  delay(200);
-}
+- O valor do LDR para acender/apagar os LEDs (`100` no código) pode ser ajustado conforme a luz do local.  
+- Teste o circuito em **protoboard** antes de montar a versão final.
